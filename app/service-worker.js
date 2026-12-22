@@ -7,7 +7,7 @@
  * Cache version is bumped on every deploy via CACHE_NAME.
  */
 
-const CACHE_NAME = 'cg-shell-v3';  // bumped 2026-04-25 — version + bin-partnership badges on browse cards, bin-status banner on chat screen
+const CACHE_NAME = 'cg-shell-v4';  // bumped 2026-12-22: /app/?council=<slug> opens straight on that council
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -434,6 +434,15 @@
   }
 
   // ── Boot ────────────────────────────────────────────────────────────
+  // Deep link: /app/?council=<slug> opens straight on that council's chat.
+  // Unknown or missing slug: stay on the splash screen as before.
+  function openFromLink() {
+    const slug = new URLSearchParams(window.location.search).get('council');
+    if (!slug) return;
+    const c = state.councils.find(x => x.slug === slug);
+    if (c) selectCouncil(c, null);
+  }
+
   show('splash');
-  loadCouncils();
+  loadCouncils().then(openFromLink);
 })();
